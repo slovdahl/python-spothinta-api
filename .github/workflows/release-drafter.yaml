@@ -6,12 +6,18 @@ on:  # yamllint disable-line rule:truthy
     branches:
       - main
 
+concurrency:
+  group: release-drafter-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: read
+
 jobs:
   update_release_draft:
     name: ✏️ Draft release
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - name: 🚀 Run Release Drafter
         uses: release-drafter/release-drafter@v8.0.0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
